@@ -1,5 +1,9 @@
 # Polar-Access-Link
 React Native app to test Polar Access Link API https://www.polar.com/accesslink-api/
+# Polar-Access-Link
+React Native app to test Polar Access Link API https://www.polar.com/accesslink-api/
+
+
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
