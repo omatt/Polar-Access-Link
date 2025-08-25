@@ -77,9 +77,9 @@ export const deleteUser = async (accessToken: string, userId: string) => {
             },
         });
 
-        if (response.status === 200) {
+        if (response.status === 204) {
             const data = await response.json();
-            console.log('Delete User Response:', data);
+            console.log('Successfully deregistered! Response:', data);
         } else{
             console.warn('⚠️ Failed to delete user data:', response);
             return null;

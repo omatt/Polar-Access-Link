@@ -7,9 +7,11 @@ import {fetchHeartData} from "./src/services/rest/heart.tsx";
 import {fetchSleepData} from "./src/services/rest/sleep.tsx";
 import {useEffect} from "react";
 import {checkAuthToken, clearAsyncStorage} from './src/services/storage/async_storage_helper.tsx';
-import {formatDateYYYYMMDDHHMMSS} from "./src/services/utils";
+import {formatDateYYYYMMDD, formatDateYYYYMMDDHHMMSS} from "./src/services/utils";
 import {deleteUser, fetchUserData, registerUser} from "./src/services/rest/user.tsx";
-import {createActivityTransaction} from "./src/services/rest/activities.tsx";
+import {
+    getActivityDate, getActivityDateSamples,
+} from "./src/services/rest/activities.tsx";
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -73,14 +75,52 @@ function AppContent() {
                     }}
                 />
             </View>
+            {/*<View style={styles.buttonContainer}>*/}
+            {/*    <Button*/}
+            {/*        title="Get Activities (Legacy)"*/}
+            {/*        onPress={() => {*/}
+            {/*            console.log('Get Activities');*/}
+            {/*            if(accessToken != null && userId != null) {*/}
+            {/*                createActivityTransaction(accessToken, userId).then((transactionId : string) => {*/}
+            {/*                    console.log(`Transaction ID: ${transactionId}`);*/}
+            {/*                    if(transactionId != null) {*/}
+            {/*                        getListActivities(accessToken, userId, transactionId).then(() => {*/}
+            {/*                            commitTransaction(accessToken, userId, transactionId).then();*/}
+            {/*                        });*/}
+
+            {/*                    }*/}
+            {/*                });*/}
+            {/*            } else {*/}
+            {/*                Alert.alert('Error', 'Empty Access Token');*/}
+            {/*            }*/}
+            {/*        }}*/}
+            {/*    />*/}
+            {/*</View>*/}
+
             <View style={styles.buttonContainer}>
                 <Button
-                    title="Get Activities"
+                    title={`Get Activities for ${formatDateYYYYMMDD(new Date().getTime())} (Beta)`}
                     onPress={() => {
-                        console.log('Get Activities');
+                        console.log('Get Activities for Date');
                         if(accessToken != null && userId != null) {
-                            createActivityTransaction(accessToken, userId).then((transactionId : string) => {
-                                console.log(`Transaction ID: ${transactionId}`);
+                            getActivityDate(accessToken, formatDateYYYYMMDD(new Date().getTime())).then((data : string) => {
+                                console.log(`Data: ${data}`);
+                            });
+                        } else {
+                            Alert.alert('Error', 'Empty Access Token');
+                        }
+                    }}
+                />
+            </View>
+
+            <View style={styles.buttonContainer}>
+                <Button
+                    title={`Get Activities with Samples for ${formatDateYYYYMMDD(new Date().getTime())} (Beta)`}
+                    onPress={() => {
+                        console.log('Get Activities for Date with Samples');
+                        if(accessToken != null && userId != null) {
+                            getActivityDateSamples(accessToken, formatDateYYYYMMDD(new Date().getTime())).then((data : string) => {
+                                console.log(`Data: ${data}`);
                             });
                         } else {
                             Alert.alert('Error', 'Empty Access Token');
